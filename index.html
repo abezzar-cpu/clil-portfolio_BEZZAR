@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIL E-Portfolio | Low-Environmental-Impact Materials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #1b4332;
+            --sage: #2d6a4f;
+            --leaf: #40916c;
+            --mint: #d8f3dc;
+            --soft-bg: #f4f8f6;
+            --earth: #6b4f3b;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --white: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(27, 67, 50, 0.1), 0 8px 10px -6px rgba(27, 67, 50, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            color: var(--forest);
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage);
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--sage) 100%);
+            color: var(--white);
+            padding: 4.5rem 2rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            color: var(--mint);
+            font-size: 1.05rem;
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            max-width: 820px;
+            margin: 0 auto;
+            font-size: 0.88rem;
+        }
+
+        /* Container */
+        main {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--forest);
+            font-size: 1.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--sage);
+        }
+
+        .card.earth {
+            border-top-color: var(--earth);
+        }
+
+        .card h3 {
+            color: var(--forest);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interactive 4Cs Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tab-btn {
+            background: var(--white);
+            border: 1.5px solid var(--sage);
+            color: var(--forest);
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--forest);
+            color: var(--white);
+        }
+
+        .tab-panel {
+            display: none;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--forest);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: var(--forest);
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+            font-size: 0.93rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Interactive Glossary Flip/Filter */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .term-box {
+            background: var(--white);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 1px solid #d1fae5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .term-en {
+            font-weight: 700;
+            color: var(--forest);
+            display: block;
+        }
+
+        .term-fr {
+            font-style: italic;
+            color: var(--sage);
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .term-def {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Reflection & PDF Download CTA */
+        .reflection-box {
+            background: linear-gradient(to right, #e8f5e9, #f1f8f5);
+            border-left: 5px solid var(--sage);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .btn-pdf {
+            display: inline-block;
+            margin-top: 1.2rem;
+            background: var(--forest);
+            color: var(--white);
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-pdf:hover {
+            background: var(--sage);
+        }
+
+        footer {
+            background: var(--forest);
+            color: var(--mint);
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 650px) {
+            .nav-links { display: none; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-brand">🌿 CLIL E-Portfolio</a>
+        <ul class="nav-links">
+            <li><a href="#context">Context</a></li>
+            <li><a href="#objectives">Objectives</a></li>
+            <li><a href="#four-cs">4Cs Framework</a></li>
+            <li><a href="#blueprint">Lesson Plan</a></li>
+            <li><a href="#assessment">Assessment</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <span class="badge">Master 1 • Academic Assessment Portfolio</span>
+        <h1>Low-Environmental-Impact Materials</h1>
+        <p>A CLIL Lesson Design Integrating Sustainable Civil Engineering &amp; English Language Acquisition through the 4Cs Framework</p>
+        <div class="meta-bar">
+            <span><strong>Student:</strong> [Your Full Name]</span>
+            <span><strong>Instructor:</strong> Mr. Boualem Talha</span>
+            <span><strong>Target Level:</strong> L2 Architecture / Engineering (B1–B2)</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. Teaching Context -->
+        <section id="context">
+            <h2>1. Teaching Context &amp; Rationale</h2>
+            <p class="section-subtitle">Situating the learner profile and justifying the pedagogical shift from EMI to CLIL.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Learner &amp; Course Profile</h3>
+                    <ul>
+                        <li><strong>Academic Discipline:</strong> Civil Engineering &amp; Sustainable Architecture.</li>
+                        <li><strong>Target Learners:</strong> 2nd-year undergraduate students (Intermediate B1–B2 English).</li>
+                        <li><strong>Duration:</strong> 90-minute interactive seminar (TD).</li>
+                        <li><strong>Topic:</strong> Bio-based &amp; low-carbon construction materials.</li>
+                    </ul>
+                </div>
+                <div class="card earth">
+                    <h3>Why CLIL Instead of EMI?</h3>
+                    <p>While <em>English as a Medium of Instruction (EMI)</em> delivers technical content without linguistic support, <strong>CLIL</strong> provides explicit scaffolding. Because international green building standards (LEED, BREEAM) and research are published in English, students need structured language support to debate material life-cycles and justify eco-friendly architectural choices.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Dual Learning Objectives -->
+        <section id="objectives">
+            <h2>2. Dual Learning Objectives</h2>
+            <p class="section-subtitle">Balancing subject-matter mastery (50%) and explicit language development (50%).</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Content Objectives (Engineering)</h3>
+                    <ul>
+                        <li>Define core sustainability metrics: <em>embodied energy, carbon footprint, and thermal mass</em>.</li>
+                        <li>Contrast conventional materials (Portland cement, steel) with bio-based alternatives (hempcrete, rammed earth, bamboo).</li>
+                        <li>Select suitable low-impact materials for a specific climatic and structural brief.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Language Objectives (English)</h3>
+                    <ul>
+                        <li>Master technical vocabulary related to sustainable construction and Life-Cycle Assessment (LCA).</li>
+                        <li>Use comparative and contrastive structures (<em>more sustainable than, lower emissions than, whereas</em>).</li>
+                        <li>Use modal verbs of recommendation (<em>should, could, ought to</em>) to defend design proposals.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Interactive 4Cs Framework -->
+        <section id="four-cs">
+            <h2>3. The 4Cs Framework (Coyle, Hood &amp; Marsh)</h2>
+            <p class="section-subtitle">Click each tab below to explore how the four dimensions interact in this lesson.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'c1')">1. Content</button>
+                <button class="tab-btn" onclick="openTab(event, 'c2')">2. Cognition</button>
+                <button class="tab-btn" onclick="openTab(event, 'c3')">3. Communication</button>
+                <button class="tab-btn" onclick="openTab(event, 'c4')">4. Culture</button>
+            </div>
+
+            <div id="c1" class="tab-panel active">
+                <h3>Content: Sustainable Material Science</h3>
+                <p>Students move beyond memorizing vocabulary lists to understanding the full <strong>Life-Cycle Assessment (LCA)</strong> of building materials—from raw extraction to end-of-life recyclability. Key case studies include <strong>hempcrete</strong>, <strong>rammed earth</strong>, <strong>structural bamboo</strong>, and <strong>recycled timber</strong>.</p>
+            </div>
+
+            <div id="c2" class="tab-panel">
+                <h3>Cognition: Bloom's Taxonomy (LOTS &rarr; HOTS)</h3>
+                <ul>
+                    <li><strong>Remembering &amp; Understanding (LOTS):</strong> Identify conventional vs. bio-based materials and explain why cement production generates high CO<sub>2</sub> emissions.</li>
+                    <li><strong>Analyzing (HOTS):</strong> Interpret technical data sheets to compare thermal insulation and embodied carbon.</li>
+                    <li><strong>Evaluating &amp; Creating (HOTS):</strong> Weigh cost-vs-durability trade-offs and design a material specification pitch for a real-world building project.</li>
+                </ul>
+            </div>
+
+            <div id="c3" class="tab-panel">
+                <h3>Communication: The Language Triptych</h3>
+                <ul>
+                    <li><strong>Language OF Learning:</strong> Specialized terms (<em>embodied carbon, thermal conductivity, biodegradable</em>) and comparative grammar.</li>
+                    <li><strong>Language FOR Learning:</strong> Functional phrases for group negotiation and justification (<em>"We recommend using hempcrete because..."</em>).</li>
+                    <li><strong>Language THROUGH Learning:</strong> Emergent vocabulary acquired spontaneously during peer debate and teacher feedback.</li>
+                </ul>
+            </div>
+
+            <div id="c4" class="tab-panel">
+                <h3>Culture: Vernacular Architecture &amp; Local Heritage</h3>
+                <p>Students explore how traditional, locally rooted building techniques—such as <strong>earthen architecture (ksour and rammed earth) in North Africa</strong> versus <strong>timber-frame construction in Scandinavia</strong>—offer culturally adapted, low-impact solutions tailored to regional climates and resources.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Scaffolding Glossary -->
+        <section id="scaffolding">
+            <h2>4. Scaffolding Tool: Student Bilingual Glossary</h2>
+            <p class="section-subtitle">Linguistic support handout provided during the input phase to lower cognitive overload.</p>
+            <div class="glossary-grid">
+                <div class="term-box">
+                    <span class="term-en">Embodied Carbon</span>
+                    <span class="term-fr">Carbone intrins&egrave;que</span>
+                    <span class="term-def">Total greenhouse gas emissions generated during material extraction, manufacturing, and transport.</span>
+                </div>
+                <div class="term-box">
+                    <span class="term-en">Hempcrete</span>
+                    <span class="term-fr">B&eacute;ton de chanvre</span>
+                    <span class="term-def">A bio-composite insulation material made from hemp hurds, lime, and water that sequesters CO<sub>2</sub>.</span>
+                </div>
+                <div class="term-box">
+                    <span class="term-en">Rammed Earth</span>
+                    <span class="term-fr">Pis&eacute;</span>
+                    <span class="term-def">An ancient low-carbon construction technique using compacted natural raw materials such as earth and gravel.</span>
+                </div>
+                <div class="term-box">
+                    <span class="term-en">Thermal Mass</span>
+                    <span class="term-fr">Inertie thermique</span>
+                    <span class="term-def">The ability of a material to absorb, store, and release heat energy, regulating indoor temperature.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Lesson Blueprint -->
+        <section id="blueprint">
+            <h2>5. Lesson Blueprint (90 Minutes)</h2>
+            <p class="section-subtitle">Step-by-step classroom procedure integrating scaffolding and collaborative tasks.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stage &amp; Time</th>
+                            <th>Activity &amp; Grouping</th>
+                            <th>Procedure &amp; Scaffolding</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Warm-up</strong><br>10 mins</td>
+                            <td>Visual Contrast<br><em>(Whole Class)</em></td>
+                            <td>Display photos of a concrete skyscraper vs. a modern rammed-earth house. Prompt: <em>"Which building leaves a heavier ecological footprint, and why?"</em></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Input</strong><br>20 mins</td>
+                            <td>LCA Video &amp; Notes<br><em>(Teacher-led)</em></td>
+                            <td>Short video on material Life-Cycle Assessment. <strong>Scaffolding:</strong> Bilingual glossary and structured note-taking matrix.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Practice</strong><br>20 mins</td>
+                            <td>Data Sheet Analysis<br><em>(Pair Work)</em></td>
+                            <td>Pairs compare <em>Standard Concrete</em> vs. <em>Hempcrete</em> fact sheets and write 4 comparative sentences using guided starters.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Final Task</strong><br>25 mins</td>
+                            <td>Eco-Consultant Pitch<br><em>(Groups of 3–4)</em></td>
+                            <td>Select 3 low-impact materials to renovate a rural school in an arid climate. Present a 2-minute justified proposal.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Feedback</strong><br>15 mins</td>
+                            <td>Peer Q&amp;A &amp; Review<br><em>(Whole Class)</em></td>
+                            <td>Peer questioning followed by formative teacher feedback on both engineering logic and English accuracy.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Assessment -->
+        <section id="assessment">
+            <h2>6. Dual Assessment Rubric</h2>
+            <p class="section-subtitle">Evaluating both disciplinary accuracy and communicative competence.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Criterion</th>
+                            <th>Assessment Indicators</th>
+                            <th>Weight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Content Mastery</strong></td>
+                            <td>Accurate explanation of LCA metrics, carbon footprint, and climatic suitability.</td>
+                            <td><strong>35%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cognition &amp; Culture</strong></td>
+                            <td>Critical analysis of cost/durability trade-offs and integration of vernacular architecture.</td>
+                            <td><strong>15%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Language Accuracy</strong></td>
+                            <td>Correct usage of technical eco-construction terms, comparatives, and modal verbs.</td>
+                            <td><strong>30%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communication Fluency</strong></td>
+                            <td>Clarity of oral delivery, pronunciation, and ability to handle peer questions.</td>
+                            <td><strong>20%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7. Metacognitive Reflection -->
+        <section id="reflection">
+            <h2>7. Portfolio Reflection (Metacognition)</h2>
+            <div class="reflection-box">
+                <p>Designing this CLIL lesson highlighted the delicate balance between cognitive rigor and linguistic accessibility. When teaching technical subjects like sustainable construction in English, overly simplifying the language risks diluting the engineering concepts. Structured scaffolding—such as bilingual glossaries and sentence frames—empowers learners to engage in higher-order critical thinking without being blocked by vocabulary gaps. Integrating vernacular architecture under the <em>Culture</em> dimension also demonstrates that sustainability is deeply rooted in local heritage.</p>
+                <a href="CLIL_Portfolio_Eco_Materials.pdf" class="btn-pdf" download>📄 Download Full LaTeX PDF Version</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Master 1 E-Portfolio • Submitted for TD Assessment (Mr. Boualem Talha) • Built &amp; Hosted on GitHub Pages</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabId) {
+            const panels = document.querySelectorAll('.tab-panel');
+            const buttons = document.querySelectorAll('.tab-btn');
+            panels.forEach(p => p.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
